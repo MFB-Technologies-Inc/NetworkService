@@ -103,12 +103,12 @@ private final class DataTaskBox: @unchecked Sendable {
         /// Start a `HTTPRequest`
         /// - Parameter request: The request as a `HTTPRequest`
         /// - Returns: `Result` with decoded output and `NetworkService`'s error domain for failure
-        public func start<ResponseBody, Decoder>(
+        public func start<ResponseBody: Decodable, Decoder: TopLevelDecoder>(
             _ request: HTTPRequest,
             body: Data?,
             with decoder: Decoder
         ) async -> Result<ResponseBody, Failure>
-            where ResponseBody: Decodable, Decoder: TopLevelDecoder, Decoder.Input == Data
+            where Decoder.Input == Data
         {
             await start(request, body: body)
                 .decode(with: decoder)
@@ -118,8 +118,8 @@ private final class DataTaskBox: @unchecked Sendable {
         /// Start a `HTTPRequest`
         /// - Parameter request: The request as a `HTTPRequest`
         /// - Returns: `Result` with decoded output and `NetworkService`'s error domain for failure
-        public func start<ResponseBody>(_ request: HTTPRequest, body: Data?) async -> Result<ResponseBody, Failure>
-            where ResponseBody: TopLevelDecodable
+        public func start<ResponseBody: TopLevelDecodable>(_ request: HTTPRequest,
+                                                           body: Data?) async -> Result<ResponseBody, Failure>
         {
             await start(request, body: body, with: ResponseBody.decoder)
         }
@@ -127,14 +127,13 @@ private final class DataTaskBox: @unchecked Sendable {
         /// Start a `HTTPRequest`
         /// - Parameter request: The request as a `HTTPRequest`
         /// - Returns: Type erased publisher with decoded output and `NetworkService`'s error domain for failure
-        public func start<Encoder, ResponseBody, Decoder>(
+        public func start<Encoder: TopLevelEncoder, ResponseBody: Decodable, Decoder: TopLevelDecoder>(
             _ request: HTTPRequest,
             body: (some Encodable)?,
             encoder: Encoder,
             decoder: Decoder
         ) async -> Result<ResponseBody, Failure>
-            where Encoder: TopLevelEncoder, Encoder.Output == Data, ResponseBody: Decodable,
-            Decoder: TopLevelDecoder, Decoder.Input == Data
+            where Encoder.Output == Data, Decoder.Input == Data
         {
             do {
                 let encodedBody: Data? = try encoder.encode(body)
@@ -150,9 +149,12 @@ private final class DataTaskBox: @unchecked Sendable {
         /// Start a `HTTPRequest`
         /// - Parameter request: The request as a `HTTPRequest`
         /// - Returns: Type erased publisher with decoded output and `NetworkService`'s error domain for failure
-        public func start<RequestBody, ResponseBody>(_ request: HTTPRequest,
-                                                     body: RequestBody?) async -> Result<ResponseBody, Failure>
-            where RequestBody: TopLevelEncodable, ResponseBody: TopLevelDecodable
+        public func start<RequestBody: TopLevelEncodable, ResponseBody: TopLevelDecodable>(_ request: HTTPRequest,
+                                                                                           body: RequestBody?) async
+            -> Result<
+                ResponseBody,
+                Failure
+            >
         {
             await start(request, body: body, encoder: RequestBody.encoder, decoder: ResponseBody.decoder)
         }

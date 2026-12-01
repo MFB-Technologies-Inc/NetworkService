@@ -78,7 +78,7 @@
             XCTAssertEqual(try result.get(), MockingBird.chirp)
         }
 
-        func testInfiniteDelay() async throws {
+        func testInfiniteDelay() async {
             let mock = MockNetworkService(scheduler: scheduler)
             mock.delay = Delay.infinite
             mock.outputs = [MockingBird.chirp]

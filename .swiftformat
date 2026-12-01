@@ -2,5 +2,5 @@
 --redundanttype explicit
 --swiftversion 5.10
 --maxwidth 120
---header "{file}\nNetworkService\n\nCopyright © {year} MFB Technologies, Inc. All rights reserved.\n\nThis source code is licensed under the MIT license found in the\nLICENSE file in the root directory of this source tree."
+--header "{file}\nNetworkService\n\nCopyright © 2024 MFB Technologies, Inc. All rights reserved.\n\nThis source code is licensed under the MIT license found in the\nLICENSE file in the root directory of this source tree."
 --allman false

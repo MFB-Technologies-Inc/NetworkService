@@ -35,12 +35,12 @@ extension NetworkServiceClient {
         ///   - headers: HTTP headers for the request
         ///   - decoder:`TopLevelDecoder` for decoding the response body
         /// - Returns: `Result` with decoded output and `NetworkService`'s error domain for failure
-        public func get<ResponseBody, Decoder>(
+        public func get<ResponseBody: Decodable, Decoder: TopLevelDecoder>(
             _ url: URL,
             headers: HTTPFields = HTTPFields(),
             decoder: Decoder
         ) async -> Result<ResponseBody, Failure>
-            where ResponseBody: Decodable, Decoder: TopLevelDecoder, Decoder.Input == Data
+            where Decoder.Input == Data
         {
             await get(url, headers: headers)
                 .decode(with: decoder)
@@ -53,10 +53,11 @@ extension NetworkServiceClient {
         ///     - headers: HTTP headers for the request
         /// - Returns: `Result` with `TopLevelDecodable` output and `NetworkService`'s error domain for
         /// failure
-        public func get<ResponseBody>(_ url: URL,
-                                      headers: HTTPFields = HTTPFields()) async -> Result<ResponseBody, Failure>
-            where ResponseBody: TopLevelDecodable
-        {
+        public func get<ResponseBody: TopLevelDecodable>(_ url: URL,
+                                                         headers: HTTPFields = HTTPFields()) async -> Result<
+            ResponseBody,
+            Failure
+        > {
             await get(url, headers: headers, decoder: ResponseBody.decoder)
         }
     }
