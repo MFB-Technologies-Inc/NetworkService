@@ -17,7 +17,7 @@
     final class ResultNetworkServiceTests: XCTestCase {
         // MARK: Publisher where Output == URLSession.DataTaskPublisher.Output
 
-        func testInvalidInput() async throws {
+        func testInvalidInput() throws {
             let url = try XCTUnwrap(URL(string: "test.com"))
             let response = URLResponse(
                 url: url,
@@ -28,7 +28,7 @@
             XCTAssertNil((response as? HTTPURLResponse)?.httpResponse)
         }
 
-        func testUnsuccessfulInput() async throws {
+        func testUnsuccessfulInput() throws {
             let url = try XCTUnwrap(URL(string: "test.com"))
             let response = try XCTUnwrap(HTTPURLResponse(
                 url: url,
@@ -45,7 +45,7 @@
             try expectNoDifference(error, NetworkService.Failure.httpResponse(XCTUnwrap(response.httpResponse)))
         }
 
-        func testSuccessfulInput() async throws {
+        func testSuccessfulInput() throws {
             let url = try XCTUnwrap(URL(string: "test.com"))
             let response = try XCTUnwrap(HTTPURLResponse(
                 url: url,
@@ -61,7 +61,7 @@
 
         // MARK: Publisher where Failure: Error, Failure == NetworkService.Failure
 
-        func testUnknownNSError() async throws {
+        func testUnknownNSError() {
             let result = Result<(Data, HTTPResponse), any Error>
                 .failure(NetworkService.Failure.urlError(URLError(.badServerResponse)))
                 .httpMap()
@@ -71,7 +71,7 @@
             expectNoDifference(error, NetworkService.Failure.urlError(URLError(.badServerResponse)))
         }
 
-        func testNetworkServiceFailure() async throws {
+        func testNetworkServiceFailure() throws {
             let url = try XCTUnwrap(URL(string: "test.com"))
             let response = URLResponse(
                 url: url,

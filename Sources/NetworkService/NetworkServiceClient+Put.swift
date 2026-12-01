@@ -37,14 +37,13 @@ extension NetworkServiceClient {
         ///   - headers: HTTP headers for the request
         ///   - encoder: `TopLevelEncoder` for encoding the request body
         /// - Returns: `Result` with `Data` output and `NetworkService`'s error domain for failure
-        public func put<Encoder>(
+        public func put<Encoder: TopLevelEncoder>(
             _ body: some Encodable,
             to url: URL,
             headers: HTTPFields,
             encoder: Encoder
         ) async -> Result<Data, Failure>
-            where Encoder: TopLevelEncoder,
-            Encoder.Output == Data
+            where Encoder.Output == Data
         {
             do {
                 let body = try encoder.encode(body)
@@ -61,13 +60,11 @@ extension NetworkServiceClient {
         ///   - url: The destination for the request
         ///   - headers: HTTP headers for the request
         /// - Returns: `Result` with `Data` output and `NetworkService`'s error domain for failure
-        public func put<RequestBody>(
+        public func put<RequestBody: TopLevelEncodable>(
             _ body: RequestBody,
             to url: URL,
             headers: HTTPFields
-        ) async -> Result<Data, Failure>
-            where RequestBody: TopLevelEncodable
-        {
+        ) async -> Result<Data, Failure> {
             do {
                 let body = try RequestBody.encoder.encode(body)
                 return await put(body, to: url, headers: headers)
@@ -85,13 +82,13 @@ extension NetworkServiceClient {
         ///   - headers: HTTP headers for the request
         ///   - decoder:`TopLevelDecoder` for decoding the response body
         /// - Returns: `Result` with decoded output and `NetworkService`'s error domain for failure
-        public func put<ResponseBody, Decoder>(
+        public func put<ResponseBody: Decodable, Decoder: TopLevelDecoder>(
             _ body: Data,
             to url: URL,
             headers: HTTPFields = HTTPFields(),
             decoder: Decoder
         ) async -> Result<ResponseBody, Failure>
-            where ResponseBody: Decodable, Decoder: TopLevelDecoder, Decoder.Input == Data
+            where Decoder.Input == Data
         {
             await put(body, to: url, headers: headers)
                 .decode(with: decoder)
@@ -104,13 +101,11 @@ extension NetworkServiceClient {
         ///   - headers: HTTP headers for the request
         /// - Returns: `Result` with `TopLevelDecodable` output and `NetworkService`'s error domain for
         /// failure
-        public func put<ResponseBody>(
+        public func put<ResponseBody: TopLevelDecodable>(
             _ body: Data,
             to url: URL,
             headers: HTTPFields = HTTPFields()
-        ) async -> Result<ResponseBody, Failure>
-            where ResponseBody: TopLevelDecodable
-        {
+        ) async -> Result<ResponseBody, Failure> {
             await put(body, to: url, headers: headers, decoder: ResponseBody.decoder)
         }
 
@@ -122,17 +117,14 @@ extension NetworkServiceClient {
         ///   - encoder:`TopLevelEncoder` for encoding the request body
         ///   - decoder:`TopLevelDecoder` for decoding the response body
         /// - Returns: `Result` with decoded output and `NetworkService`'s error domain for failure
-        public func put<ResponseBody, Encoder, Decoder>(
+        public func put<ResponseBody: Decodable, Encoder: TopLevelEncoder, Decoder: TopLevelDecoder>(
             _ body: some Encodable,
             to url: URL,
             headers: HTTPFields = HTTPFields(),
             encoder: Encoder,
             decoder: Decoder
         ) async -> Result<ResponseBody, Failure>
-            where ResponseBody: Decodable,
-            Encoder: TopLevelEncoder,
-            Encoder.Output == Data,
-            Decoder: TopLevelDecoder,
+            where Encoder.Output == Data,
             Decoder.Input == Data
         {
             do {
@@ -151,14 +143,11 @@ extension NetworkServiceClient {
         ///   - url: The destination for the request
         ///   - headers: HTTP headers for the request
         /// - Returns: `Result` with decoded output and `NetworkService`'s error domain for failure
-        public func put<RequestBody, ResponseBody>(
+        public func put<RequestBody: TopLevelEncodable, ResponseBody: TopLevelDecodable>(
             _ body: RequestBody,
             to url: URL,
             headers: HTTPFields = HTTPFields()
-        ) async -> Result<ResponseBody, Failure>
-            where RequestBody: TopLevelEncodable,
-            ResponseBody: TopLevelDecodable
-        {
+        ) async -> Result<ResponseBody, Failure> {
             await put(body, to: url, headers: headers, encoder: RequestBody.encoder, decoder: ResponseBody.decoder)
         }
     }

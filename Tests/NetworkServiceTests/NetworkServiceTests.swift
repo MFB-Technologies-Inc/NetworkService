@@ -18,8 +18,13 @@
         typealias Failure = NetworkService.Failure
 
         struct Lyric: TopLevelCodable, Equatable {
-            static var encoder: JSONEncoder { JSONEncoder() }
-            static var decoder: JSONDecoder { JSONDecoder() }
+            static var encoder: JSONEncoder {
+                JSONEncoder()
+            }
+
+            static var decoder: JSONDecoder {
+                JSONDecoder()
+            }
 
             let content: [String]
 

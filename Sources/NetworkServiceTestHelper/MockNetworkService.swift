@@ -61,7 +61,6 @@
             let output = next.output
             switch delay {
             case .infinite:
-
                 return await Task { [scheduler] in
                     do {
                         try await scheduler.sleep(for: .seconds(.max))

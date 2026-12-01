@@ -31,21 +31,29 @@
         TopLevelDecodable where AdoptedEncoder.Output == AdoptedDecoder.Input {}
 
     extension Array: TopLevelEncodable where Element: TopLevelEncodable {
-        public static var encoder: Element.AdoptedEncoder { Element.encoder }
+        public static var encoder: Element.AdoptedEncoder {
+            Element.encoder
+        }
     }
 
     extension Array: TopLevelDecodable where Element: TopLevelDecodable {
-        public static var decoder: Element.AdoptedDecoder { Element.decoder }
+        public static var decoder: Element.AdoptedDecoder {
+            Element.decoder
+        }
     }
 
     extension Array: TopLevelCodable where Element: TopLevelCodable {}
 
     extension Set: TopLevelEncodable where Element: TopLevelEncodable {
-        public static var encoder: Element.AdoptedEncoder { Element.encoder }
+        public static var encoder: Element.AdoptedEncoder {
+            Element.encoder
+        }
     }
 
     extension Set: TopLevelDecodable where Element: TopLevelDecodable {
-        public static var decoder: Element.AdoptedDecoder { Element.decoder }
+        public static var decoder: Element.AdoptedDecoder {
+            Element.decoder
+        }
     }
 
     extension Set: TopLevelCodable where Element: TopLevelCodable {}
